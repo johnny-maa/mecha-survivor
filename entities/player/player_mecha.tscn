@@ -1,0 +1,67 @@
+[gd_scene load_steps=8 format=3 uid="uid://ddyxy7y4vcv"]
+
+[ext_resource type="Script" path="res://entities/player/player_mecha.gd" id="1_pl"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2_icon"]
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fade"]
+gradient = SubResource("Gradient_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_thr"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 5.0
+direction = Vector3(-1, 0, 0)
+spread = 15.0
+initial_velocity_min = 80.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 0, 0)
+scale_min = 4.0
+scale_max = 12.0
+color = Color(0.2, 0.9, 1, 1)
+color_ramp = SubResource("GradientTexture1D_fade")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1p"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_radar"]
+radius = 800.0
+
+[node name="PlayerMecha" type="CharacterBody2D"]
+script = ExtResource("1_pl")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+
+[node name="ThrusterParticles" type="GPUParticles2D" parent="VisualRoot"]
+position = Vector2(-45, 0)
+amount = 60
+process_material = SubResource("ParticleProcessMaterial_thr")
+lifetime = 0.4
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualRoot"]
+rotation = 1.5708
+texture = ExtResource("2_icon")
+
+[node name="TurretPivot" type="Node2D" parent="."]
+
+[node name="MainTurret" type="Sprite2D" parent="TurretPivot"]
+modulate = Color(0.3, 0.3, 0.35, 1)
+position = Vector2(35, 0)
+scale = Vector2(0.8, 0.25)
+texture = ExtResource("2_icon")
+
+[node name="Muzzle" type="Marker2D" parent="TurretPivot"]
+position = Vector2(85, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1p")
+
+[node name="RadarArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RadarArea"]
+shape = SubResource("CircleShape2D_radar")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true

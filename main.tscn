@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8xxmainscene"]
+
+[ext_resource type="PackedScene" path="res://components/grid_background.tscn" id="1_bg"]
+[ext_resource type="PackedScene" path="res://entities/player/player_mecha.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://c8xenespscene" path="res://components/spawner/enemy_spawner.tscn" id="4_spawner"]
+
+[node name="Main" type="Node2D"]
+
+[node name="GridBackground" parent="." instance=ExtResource("1_bg")]
+
+[node name="PlayerMecha" parent="." instance=ExtResource("2_player")]
+
+[node name="EnemySpawner" parent="." instance=ExtResource("4_spawner")]

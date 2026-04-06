@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxbb57proj"]
+
+[ext_resource type="Script" path="res://entities/weapons/projectile.gd" id="1_proj"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2_icon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pr"]
+size = Vector2(80, 20)
+
+[node name="Projectile" type="Area2D"]
+script = ExtResource("1_proj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.9, 0.3, 1)
+rotation = 1.5708
+scale = Vector2(0.8, 0.3)
+texture = ExtResource("2_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pr")
